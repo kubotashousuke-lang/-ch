@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クボタショウスケ - しょーまるch</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #ffffff;
+      color: #333333;
+      font-family: "Roboto", "Meiryo", "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .top-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #222;
+    }
+    .logo-badge {
+      background-color: #cc181e;
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 14px;
+    }
+    .channel-container {
+      max-width: 1060px;
+      margin: 0 auto 40px auto;
+      background-color: #ffffff;
+    }
+    .channel-banner {
+      width: 100%;
+      height: 180px;
+      background-color: #eeeeee;
+      overflow: hidden;
+    }
+    .channel-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .channel-info-bar {
+      padding: 16px 24px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .channel-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 0px;
+      object-fit: cover;
+      background-color: #ddd;
+      border: 1px solid #e2e2e2;
+      margin-top: -30px;
+      position: relative;
+      z-index: 2;
+    }
+    .channel-title h1 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      font-weight: normal;
+      color: #333333;
+    }
+    .channel-title p {
+      margin: 0;
+      font-size: 12px;
+      color: #767676;
+    }
+    .sub-button-box { display: flex; align-items: center; }
+    .sub-btn {
+      background-color: #cc181e;
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 2px 0 0 2px;
+    }
+    .sub-count {
+      background-color: #fafafa;
+      border: 1px solid #cccccc;
+      border-left: none;
+      color: #737373;
+      padding: 5px 8px;
+      font-size: 11px;
+      border-radius: 0 2px 2px 0;
+    }
+    .channel-tabs {
+      display: flex;
+      gap: 24px;
+      padding: 14px 24px 0 24px;
+      border-bottom: 1px solid #e2e2e2;
+      font-size: 13px;
+    }
+    .tab-item {
+      padding-bottom: 10px;
+      color: #666666;
+      font-weight: bold;
+    }
+    .tab-item.active {
+      color: #333333;
+      border-bottom: 3px solid #cc181e;
+    }
+    .video-section {
+      padding: 20px 24px 32px 24px;
+      background-color: #ffffff;
+    }
+    .section-header {
+      font-size: 15px;
+      font-weight: bold;
+      color: #333333;
+      margin: 0 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .play-all-btn {
+      background-color: #f8f8f8;
+      border: 1px solid #d3d3d3;
+      color: #333333;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      font-weight: bold;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 20px 14px;
+    }
+    .video-card { display: flex; flex-direction: column; }
+    .thumb-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background-color: #000000;
+      border: 1px solid #e5e5e5;
+      border-radius: 0px;
+      margin-bottom: 6px;
+    }
+    .thumb-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .video-title {
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.35;
+      color: #167ac6;
+      margin: 0 0 4px 0;
+    }
+    .video-meta {
+      font-size: 11px;
+      color: #767676;
+      margin: 0;
+    }
+    .empty-message {
+      color: #767676;
+      font-size: 13px;
+      padding: 30px 0;
+    }
+    @media (max-width: 600px) {
+      .channel-banner { height: 110px; }
+      .channel-icon { width: 60px; height: 60px; margin-top: -15px; }
+      .video-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo-area">
+      <span>しょーまる</span><span class="logo-badge">ch</span>
+    </div>
+    <div style="font-size: 12px; color: #767676;">個人動画アーカイブ</div>
+  </div>
+
+  <div class="channel-container">
+    <div class="channel-banner">
+      <img src="header.jpg" alt="チャンネルアート">
+    </div>
+
+    <div class="channel-info-bar">
+      <div class="channel-left">
+        <img src="icon.jpg" alt="アイコン" class="channel-icon">
+        <div class="channel-title">
+          <h1>クボタショウスケ</h1>
+          <p>自作動画・音楽・エンタメまとめサイト</p>
+        </div>
+      </div>
+
+      <div class="sub-button-box">
+        <button class="sub-btn">▶ 動画一覧</button>
+        <span class="sub-count" id="video-count">0本</span>
+      </div>
+    </div>
+
+    <div class="channel-tabs">
+      <span class="tab-item active">アップロード動画</span>
+      <span class="tab-item">人気動画</span>
+      <span class="tab-item">概要</span>
+    </div>
+
+    <div class="video-section">
+      <div class="section-header">
+        <span>アップロード動画</span>
+        <span class="play-all-btn">▶ すべて再生</span>
+      </div>
+      <div class="video-grid" id="my-video-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const myVideos = [
+      // { title: "動画タイトル", date: "2026/12/12", file: "douga1.mp4" },
+    ];
+
+    const listContainer = document.getElementById("my-video-list");
+    const countBadge = document.getElementById("video-count");
+    countBadge.textContent = myVideos.length + "本";
+
+    if (myVideos.length === 0) {
+      listContainer.innerHTML = '<p class="empty-message">まだアップロードされた動画はありません。</p>';
+    } else {
+      myVideos.forEach(video => {
+        const card = document.createElement("div");
+        card.className = "video-card";
+        card.innerHTML = `
+          <div class="thumb-wrapper">
+            <video src="${video.file}" controls preload="metadata"></video>
+          </div>
+          <div class="video-title">${video.title}</div>
+          <p class="video-meta">${video.date} 公開</p>
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+  </script>
+
+</body>
+</html>
