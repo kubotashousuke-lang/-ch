@@ -7,35 +7,57 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      background-color: #ffffff;
-      color: #333333;
-      font-family: "Roboto", "Meiryo", "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
+      /* 昔の個人サイト・動画サイト風の薄いチェック/グレー背景 */
+      background-color: #e6e6e6;
+      background-image: linear-gradient(90deg, rgba(255,255,255,.5) 50%, transparent 50%),
+                        linear-gradient(rgba(255,255,255,.5) 50%, transparent 50%);
+      background-size: 4px 4px;
+      color: #222222;
+      /* 平成のWindowsパソコン標準の懐かしいフォント */
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Meiryo", "メイリオ", sans-serif;
       margin: 0;
       padding: 0;
     }
+
+    /* ▼ 昔ながらの立体グラデーション上部バー ▼ */
     .top-bar {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e8e8e8;
-      padding: 10px 24px;
+      background: linear-gradient(to bottom, #ffffff 0%, #dcdcdc 100%);
+      border-bottom: 2px solid #999999;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     .logo-area {
       font-weight: bold;
-      font-size: 18px;
-      color: #222222;
-      letter-spacing: -0.5px;
+      font-size: 20px;
+      color: #111111;
+      text-shadow: 1px 1px 0px #ffffff;
+      letter-spacing: 0px;
     }
+    .retro-badge {
+      background-color: #222222;
+      color: #00ff00; /* 昔のアクセスカウンター風の緑文字 */
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 2px inset #888888;
+    }
+
+    /* ▼ メイン枠（くっきりした実線枠） ▼ */
     .channel-container {
-      max-width: 1060px;
-      margin: 0 auto 40px auto;
+      max-width: 1000px;
+      margin: 12px auto 40px auto;
       background-color: #ffffff;
+      border: 2px solid #999999;
     }
+
+    /* 1. ヘッダー画像エリア */
     .channel-banner {
       width: 100%;
       height: 180px;
-      background-color: #eeeeee;
+      background-color: #cccccc;
+      border-bottom: 2px solid #999999;
       overflow: hidden;
     }
     .channel-banner img {
@@ -44,8 +66,12 @@
       object-fit: cover;
       display: block;
     }
+
+    /* 2. チャンネル情報エリア */
     .channel-info-bar {
-      padding: 16px 24px 0 24px;
+      background: linear-gradient(to bottom, #f9f9f9 0%, #eaeaea 100%);
+      padding: 14px 20px;
+      border-bottom: 1px solid #bbbbbb;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -55,100 +81,124 @@
     .channel-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
+    /* 二重枠線のレトロな四角アイコン */
     .channel-icon {
       width: 80px;
       height: 80px;
       border-radius: 0px;
       object-fit: cover;
-      background-color: #ddd;
-      border: 1px solid #e2e2e2;
-      margin-top: -30px;
-      position: relative;
-      z-index: 2;
+      background-color: #ffffff;
+      border: 3px double #666666;
+      padding: 2px;
     }
     .channel-title h1 {
-      margin: 0 0 4px 0;
+      margin: 0 0 6px 0;
       font-size: 20px;
-      font-weight: normal;
-      color: #333333;
+      font-weight: bold;
+      color: #000000;
     }
     .channel-title p {
       margin: 0;
       font-size: 12px;
-      color: #767676;
+      color: #444444;
     }
+
+    /* 昔のYouTube風の立体ボタン */
     .sub-button-box { display: flex; align-items: center; }
     .sub-btn {
-      background-color: #cc181e;
+      background: linear-gradient(to bottom, #ff5555 0%, #cc0000 100%);
       color: #ffffff;
-      border: none;
+      border: 1px solid #880000;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: bold;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.4);
       border-radius: 2px 0 0 2px;
     }
     .sub-count {
-      background-color: #fafafa;
-      border: 1px solid #cccccc;
+      background-color: #ffffff;
+      border: 1px solid #999999;
       border-left: none;
-      color: #737373;
-      padding: 5px 8px;
+      color: #333333;
+      padding: 6px 8px;
       font-size: 11px;
-      border-radius: 0 2px 2px 0;
+      font-weight: bold;
     }
+
+    /* 3. 昔のブラウザ風タブメニュー */
     .channel-tabs {
       display: flex;
-      gap: 24px;
-      padding: 14px 24px 0 24px;
-      border-bottom: 1px solid #e2e2e2;
+      gap: 4px;
+      padding: 8px 16px 0 16px;
+      background-color: #dcdcdc;
+      border-bottom: 2px solid #888888;
       font-size: 13px;
     }
     .tab-item {
-      padding-bottom: 10px;
-      color: #666666;
+      padding: 6px 14px;
+      background: linear-gradient(to bottom, #f0f0f0 0%, #cccccc 100%);
+      border: 1px solid #888888;
+      border-bottom: none;
+      color: #444444;
       font-weight: bold;
     }
     .tab-item.active {
-      color: #333333;
-      border-bottom: 3px solid #cc181e;
+      background: #ffffff;
+      color: #000000;
+      border-top: 3px solid #cc0000;
+      margin-bottom: -2px;
+      padding-bottom: 8px;
     }
+
+    /* 4. 動画グリッドエリア */
     .video-section {
-      padding: 20px 24px 32px 24px;
+      padding: 18px 20px 30px 20px;
       background-color: #ffffff;
     }
     .section-header {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
-      color: #333333;
+      color: #000000;
+      background-color: #f2f2f2;
+      border-left: 5px solid #cc0000;
+      border-bottom: 1px solid #cccccc;
+      padding: 6px 10px;
       margin: 0 0 16px 0;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
     }
     .play-all-btn {
-      background-color: #f8f8f8;
-      border: 1px solid #d3d3d3;
-      color: #333333;
+      background: linear-gradient(to bottom, #ffffff 0%, #dcdcdc 100%);
+      border: 1px solid #888888;
+      color: #222222;
       font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 2px;
+      padding: 3px 10px;
       font-weight: bold;
     }
+
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 20px 14px;
+      gap: 18px 12px;
     }
-    .video-card { display: flex; flex-direction: column; }
+
+    /* 1つ1つの動画カードにも枠線をつける */
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #cccccc;
+      background-color: #fafafa;
+      padding: 6px;
+    }
     .thumb-wrapper {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
       background-color: #000000;
-      border: 1px solid #e5e5e5;
-      border-radius: 0px;
+      border: 1px solid #666666;
       margin-bottom: 6px;
     }
     .thumb-wrapper video {
@@ -159,35 +209,48 @@
       height: 100%;
       object-fit: contain;
     }
+    /* 昔のインターネット標準の濃い青リンク文字 */
     .video-title {
       font-size: 13px;
       font-weight: bold;
       line-height: 1.35;
-      color: #167ac6;
+      color: #0033cc;
+      text-decoration: underline;
       margin: 0 0 4px 0;
     }
     .video-meta {
       font-size: 11px;
-      color: #767676;
+      color: #555555;
       margin: 0;
     }
     .empty-message {
-      color: #767676;
+      color: #555555;
       font-size: 13px;
-      padding: 30px 0;
+      padding: 20px 0;
     }
+
+    /* フッター（昔の個人サイト風） */
+    .retro-footer {
+      border-top: 1px dashed #999999;
+      padding: 12px;
+      text-align: center;
+      font-size: 11px;
+      color: #666666;
+      background-color: #f4f4f4;
+    }
+
     @media (max-width: 600px) {
       .channel-banner { height: 110px; }
-      .channel-icon { width: 60px; height: 60px; margin-top: -15px; }
-      .video-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
+      .channel-icon { width: 60px; height: 60px; }
+      .video-grid { grid-template-columns: repeat(2, 1fr); gap: 10px 8px; }
     }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
-    <div class="logo-area">しょーまるch</div>
-    <div style="font-size: 12px; color: #767676;">個人動画アーカイブ</div>
+    <div class="logo-area">■ しょーまるch</div>
+    <div class="retro-badge">ARCHIVE SYSTEM</div>
   </div>
 
   <div class="channel-container">
@@ -223,11 +286,15 @@
       </div>
       <div class="video-grid" id="my-video-list"></div>
     </div>
+
+    <div class="retro-footer">
+      Copyright (C) クボタショウスケ / しょーまるch All Rights Reserved.
+    </div>
   </div>
 
   <script>
     const myVideos = [
-      // { title: "動画タイトル", date: "2026/12/17", file: "douga1.mp4" },
+      // { title: "動画タイトル", date: "2027/01/02", file: "動画のURLまたはファイル名" },
     ];
 
     const listContainer = document.getElementById("my-video-list");
