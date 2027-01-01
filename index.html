@@ -7,19 +7,15 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      /* 昔の個人サイト・動画サイト風の薄いチェック/グレー背景 */
       background-color: #e6e6e6;
       background-image: linear-gradient(90deg, rgba(255,255,255,.5) 50%, transparent 50%),
                         linear-gradient(rgba(255,255,255,.5) 50%, transparent 50%);
       background-size: 4px 4px;
       color: #222222;
-      /* 平成のWindowsパソコン標準の懐かしいフォント */
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Meiryo", "メイリオ", sans-serif;
       margin: 0;
       padding: 0;
     }
-
-    /* ▼ 昔ながらの立体グラデーション上部バー ▼ */
     .top-bar {
       background: linear-gradient(to bottom, #ffffff 0%, #dcdcdc 100%);
       border-bottom: 2px solid #999999;
@@ -33,26 +29,21 @@
       font-size: 20px;
       color: #111111;
       text-shadow: 1px 1px 0px #ffffff;
-      letter-spacing: 0px;
     }
     .retro-badge {
       background-color: #222222;
-      color: #00ff00; /* 昔のアクセスカウンター風の緑文字 */
+      color: #00ff00;
       font-family: "Courier New", monospace;
       font-size: 12px;
       padding: 3px 8px;
       border: 2px inset #888888;
     }
-
-    /* ▼ メイン枠（くっきりした実線枠） ▼ */
     .channel-container {
       max-width: 1000px;
       margin: 12px auto 40px auto;
       background-color: #ffffff;
       border: 2px solid #999999;
     }
-
-    /* 1. ヘッダー画像エリア */
     .channel-banner {
       width: 100%;
       height: 180px;
@@ -66,8 +57,6 @@
       object-fit: cover;
       display: block;
     }
-
-    /* 2. チャンネル情報エリア */
     .channel-info-bar {
       background: linear-gradient(to bottom, #f9f9f9 0%, #eaeaea 100%);
       padding: 14px 20px;
@@ -83,11 +72,9 @@
       align-items: center;
       gap: 14px;
     }
-    /* 二重枠線のレトロな四角アイコン */
     .channel-icon {
       width: 80px;
       height: 80px;
-      border-radius: 0px;
       object-fit: cover;
       background-color: #ffffff;
       border: 3px double #666666;
@@ -97,15 +84,12 @@
       margin: 0 0 6px 0;
       font-size: 20px;
       font-weight: bold;
-      color: #000000;
     }
     .channel-title p {
       margin: 0;
       font-size: 12px;
       color: #444444;
     }
-
-    /* 昔のYouTube風の立体ボタン */
     .sub-button-box { display: flex; align-items: center; }
     .sub-btn {
       background: linear-gradient(to bottom, #ff5555 0%, #cc0000 100%);
@@ -114,8 +98,6 @@
       padding: 6px 12px;
       font-size: 12px;
       font-weight: bold;
-      text-shadow: 0 -1px 0 rgba(0,0,0,0.4);
-      border-radius: 2px 0 0 2px;
     }
     .sub-count {
       background-color: #ffffff;
@@ -126,8 +108,6 @@
       font-size: 11px;
       font-weight: bold;
     }
-
-    /* 3. 昔のブラウザ風タブメニュー */
     .channel-tabs {
       display: flex;
       gap: 4px;
@@ -151,8 +131,6 @@
       margin-bottom: -2px;
       padding-bottom: 8px;
     }
-
-    /* 4. 動画グリッドエリア */
     .video-section {
       padding: 18px 20px 30px 20px;
       background-color: #ffffff;
@@ -160,7 +138,6 @@
     .section-header {
       font-size: 14px;
       font-weight: bold;
-      color: #000000;
       background-color: #f2f2f2;
       border-left: 5px solid #cc0000;
       border-bottom: 1px solid #cccccc;
@@ -178,14 +155,11 @@
       padding: 3px 10px;
       font-weight: bold;
     }
-
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 18px 12px;
     }
-
-    /* 1つ1つの動画カードにも枠線をつける */
     .video-card {
       display: flex;
       flex-direction: column;
@@ -209,7 +183,6 @@
       height: 100%;
       object-fit: contain;
     }
-    /* 昔のインターネット標準の濃い青リンク文字 */
     .video-title {
       font-size: 13px;
       font-weight: bold;
@@ -228,8 +201,6 @@
       font-size: 13px;
       padding: 20px 0;
     }
-
-    /* フッター（昔の個人サイト風） */
     .retro-footer {
       border-top: 1px dashed #999999;
       padding: 12px;
@@ -238,7 +209,6 @@
       color: #666666;
       background-color: #f4f4f4;
     }
-
     @media (max-width: 600px) {
       .channel-banner { height: 110px; }
       .channel-icon { width: 60px; height: 60px; }
